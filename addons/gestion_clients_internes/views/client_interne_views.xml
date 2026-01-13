@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Vue LISTE -->
+    <record id="view_client_interne_tree" model="ir.ui.view">
+        <field name="name">client.interne.tree</field>
+        <field name="model">client.interne</field>
+        <field name="arch" type="xml">
+            <tree string="Clients internes">
+                <field name="name"/>
+                <field name="service"/>
+                <field name="email"/>
+                <field name="telephone"/>
+                <field name="statut"/>
+                <field name="responsable_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue FORMULAIRE -->
+    <record id="view_client_interne_form" model="ir.ui.view">
+        <field name="name">client.interne.form</field>
+        <field name="model">client.interne</field>
+        <field name="arch" type="xml">
+            <form string="Client interne">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="service"/>
+                    </group>
+                    <group>
+                        <field name="email"/>
+                        <field name="telephone"/>
+                    </group>
+                    <group>
+                        <field name="responsable_id"/>
+                        <field name="statut"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+        <!-- ACTION -->
+    <record id="action_client_interne" model="ir.actions.act_window">
+        <field name="name">Clients internes</field>
+        <field name="res_model">client.interne</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- MENU PRINCIPAL -->
+    <menuitem id="menu_client_interne_root"
+              name="Gestion des clients internes"
+              sequence="10"/>
+
+    <!-- SOUS-MENU -->
+    <menuitem id="menu_client_interne"
+              name="Clients internes"
+              parent="menu_client_interne_root"
+              action="action_client_interne"
+              sequence="10"/>
+
+</odoo>
